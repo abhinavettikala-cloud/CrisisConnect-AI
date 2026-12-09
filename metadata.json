@@ -1,0 +1,6 @@
+{
+  "name": "Emergency Response Swarm",
+  "description": "Autonomous Emergency Response & Supply Chain Logistics Swarm coordinating relief supplies during disasters through seven specialized AI agents with human-in-the-loop dispatch approval.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
