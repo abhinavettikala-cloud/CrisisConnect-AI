@@ -27,7 +27,7 @@ services:
       - key: OPEN_METEO_URL
         value: https://api.open-meteo.com/v1/forecast
       - key: ENABLE_VEHICLE_SIMULATOR
-        value: "true"
+        value: "false"
 
   - type: web
     name: emergency-swarm-frontend

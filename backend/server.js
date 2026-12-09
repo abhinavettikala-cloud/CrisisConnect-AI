@@ -88,6 +88,9 @@ const io = initSockets(server);
 
 async function startServer() {
   try {
+    if (env.nodeEnv === 'production' && !env.jwtSecret) {
+      throw new Error('JWT_SECRET is required in production.');
+    }
     await connectDB(env.mongodbUri);
     await new Promise((resolve) => {
       server.listen(env.port, () => {

@@ -11,11 +11,18 @@ const parseFrontendUrls = (raw) => {
     .filter(Boolean);
 };
 
+const nodeEnv = process.env.NODE_ENV || 'development';
+const isProduction = nodeEnv === 'production';
+
 const env = {
   port: Number(process.env.PORT) || 5000,
-  nodeEnv: process.env.NODE_ENV || 'development',
-  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/emergency_swarm',
-  jwtSecret: process.env.JWT_SECRET || 'dev-emergency-swarm-secret-change-in-production',
+  nodeEnv,
+  mongodbUri: isProduction
+    ? (process.env.MONGODB_URI || '').trim()
+    : (process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/emergency_swarm').trim(),
+  jwtSecret: isProduction
+    ? (process.env.JWT_SECRET || '').trim()
+    : process.env.JWT_SECRET || 'dev-emergency-swarm-secret-change-in-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1d',
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
   geminiModel: (process.env.GEMINI_MODEL || 'gemini-2.0-flash').trim(),
@@ -23,7 +30,7 @@ const env = {
   frontendUrls: parseFrontendUrls(process.env.FRONTEND_URL),
   osrmBaseUrl: (process.env.OSRM_BASE_URL || 'https://router.project-osrm.org').replace(/\/+$/, ''),
   openMeteoUrl: (process.env.OPEN_METEO_URL || 'https://api.open-meteo.com/v1/forecast').replace(/\/+$/, ''),
-  enableVehicleSimulator: String(process.env.ENABLE_VEHICLE_SIMULATOR ?? 'true').toLowerCase() !== 'false',
+  enableVehicleSimulator: String(process.env.ENABLE_VEHICLE_SIMULATOR ?? (isProduction ? 'false' : 'true')).toLowerCase() !== 'false',
 };
 
 module.exports = env;

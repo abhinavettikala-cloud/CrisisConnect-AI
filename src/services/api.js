@@ -11,8 +11,9 @@ import { mockAlerts } from '../mock/alerts';
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 export const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
 
-// Runtime data mode (defaults to VITE_USE_MOCK !== 'false', never persisted in localStorage per section 9A)
-let mockModeEnabled = String(import.meta.env.VITE_USE_MOCK ?? 'true').toLowerCase() !== 'false';
+// Runtime data mode: in production with VITE_API_URL set, default to live backend unless VITE_USE_MOCK=true
+const defaultMockMode = import.meta.env.PROD && import.meta.env.VITE_API_URL ? 'false' : 'true';
+let mockModeEnabled = String(import.meta.env.VITE_USE_MOCK ?? defaultMockMode).toLowerCase() !== 'false';
 const modeListeners = new Set();
 
 export function isMockMode() {

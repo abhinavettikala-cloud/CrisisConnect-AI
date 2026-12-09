@@ -16,7 +16,11 @@ async function detectReplicaSet() {
 
 async function connectDB(uri = env.mongodbUri) {
   if (!uri) {
-    throw new Error('MONGODB_URI is not configured.');
+    throw new Error('MONGODB_URI is not configured. Set MONGODB_URI to your MongoDB Atlas connection string.');
+  }
+
+  if (env.nodeEnv === 'production' && /localhost|127\.0\.0\.1/i.test(uri)) {
+    throw new Error('Production environment must use MongoDB Atlas (MONGODB_URI cannot point to localhost).');
   }
 
   try {
